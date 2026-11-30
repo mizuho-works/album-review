@@ -655,6 +655,8 @@
       $("empty").textContent = "読み込めませんでした。通信の状態を確認して、開き直してください。";
       return;
     }
+    // 公開した日時の新しい順に並べる(いちばん新しいアルバムを先頭にして、最初に開く)
+    index.albums.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
     showHomeOrFirst();
   }
 
